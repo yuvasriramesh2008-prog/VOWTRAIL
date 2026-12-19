@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | VOWTRAIL</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">VOW<span>TRAIL</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html#home">Home</a>
+            <a href="../index.html#features">Features</a>
+            <a href="../index.html#how-it-works">How It Works</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button type="button" class="api-pill" data-open-api-modal>
+                <span class="api-dot" data-api-dot></span>
+                <span data-api-status-label>Demo Mode</span>
+            </button>
+            <a href="dashboard.html" class="start-button">Go to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="auth-shell">
+        <div class="auth-container">
+
+            <div class="auth-info">
+                <span class="hero-tag">CLARIFY BEFORE YOU CREATE</span>
+                <h1>Eliminate Assumptions <span>Before You Build.</span></h1>
+                <p>
+                    Sign in to manage client requests, inspect Phrase-to-Proof evidence, compare scope scenarios, and lock approved project baselines.
+                </p>
+
+                <div class="surface-card" style="padding:20px;">
+                    <div class="analysis-item" style="margin-bottom:14px;">
+                        <div class="item-icon">✓</div>
+                        <div>
+                            <h4>Backend-Ready Auth</h4>
+                            <p>Works immediately in Demo Mode or connects to FastAPI JWT endpoints.</p>
+                        </div>
+                    </div>
+                    <div class="analysis-item" style="margin-bottom:0;">
+                        <div class="item-icon">↗</div>
+                        <div>
+                            <h4>Shared Team Workspace</h4>
+                            <p>Sync briefs, client answers, and scope change alerts in one place.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="surface-card">
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab active" data-auth-tab="login">Log in</button>
+                    <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Work Email</label>
+                        <input id="login-email" type="email" class="form-control" required placeholder="alex@studio.dev" value="demo@vowtrail.ai">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" type="password" class="form-control" required placeholder="Enter password" value="demo1234">
+                    </div>
+
+                    <div id="login-error" style="color:#dc2626;font-size:13px;margin-bottom:12px;"></div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;">
+                        Log in to Workspace →
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" style="display:none;">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input id="reg-name" type="text" class="form-control" required placeholder="Kavish Kumar">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">Work Email</label>
+                        <input id="reg-email" type="email" class="form-control" required placeholder="kavish@hacktivators.dev">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-role">Role</label>
+                        <select id="reg-role" class="form-control">
+                            <option value="Freelancer">Freelancer / Solo Builder</option>
+                            <option value="Agency Team">Small Agency / Product Team</option>
+                            <option value="Client">Client Reviewer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input id="reg-password" type="password" class="form-control" required placeholder="Create password">
+                    </div>
+
+                    <div id="register-error" style="color:#dc2626;font-size:13px;margin-bottom:12px;"></div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;">
+                        Create Free Account →
+                    </button>
+                </form>
+
+                <div class="auth-divider">or</div>
+
+                <a href="dashboard.html" class="btn btn-secondary" style="width:100%;">
+                    Continue as Guest in Demo Mode
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tabs = document.querySelectorAll("[data-auth-tab]");
+            const loginForm = document.getElementById("login-form");
+            const registerForm = document.getElementById("register-form");
+
+            tabs.forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    tabs.forEach((t) => t.classList.remove("active"));
+                    tab.classList.add("active");
+                    const isLogin = tab.dataset.authTab === "login";
+                    loginForm.style.display = isLogin ? "block" : "none";
+                    registerForm.style.display = isLogin ? "none" : "block";
+                });
+            });
+
+            loginForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const errEl = document.getElementById("login-error");
+                errEl.textContent = "";
+                try {
+                    await window.VowtrailAPI.auth.login({
+                        email: document.getElementById("login-email").value.trim(),
+                        password: document.getElementById("login-password").value
+                    });
+                    window.location.href = "dashboard.html";
+                } catch (err) {
+                    errEl.textContent = err.message;
+                }
+            });
+
+            registerForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const errEl = document.getElementById("register-error");
+                errEl.textContent = "";
+                try {
+                    await window.VowtrailAPI.auth.register({
+                        name: document.getElementById("reg-name").value.trim(),
+                        email: document.getElementById("reg-email").value.trim(),
+                        role: document.getElementById("reg-role").value,
+                        password: document.getElementById("reg-password").value
+                    });
+                    window.location.href = "dashboard.html";
+                } catch (err) {
+                    errEl.textContent = err.message;
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

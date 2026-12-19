@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Dashboard | VOWTRAIL</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">VOW<span>TRAIL</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html#home">Home</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="workspace.html">Analyzer Workspace</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button type="button" class="api-pill" data-open-api-modal>
+                <span class="api-dot" data-api-dot></span>
+                <span data-api-status-label>Demo Mode</span>
+            </button>
+            <a href="login.html" class="login-link" data-auth-link>Log in</a>
+            <a href="workspace.html" class="start-button">+ New Project</a>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <div class="page-header">
+            <div>
+                <span class="hero-tag">PROJECT CLARIFICATION HUB</span>
+                <h1>Your Project Briefs & Baselines</h1>
+                <p>Track requirement clarity, resolve missing client decisions, and monitor post-approval scope changes.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" data-open-api-modal>Backend Config</button>
+                <a href="workspace.html" class="btn btn-primary">+ Analyze New Request</a>
+            </div>
+        </div>
+
+        <!-- Summary Metrics -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">TOTAL PROJECTS</div>
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-sub">Active clarification trails</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">AVG REQUIREMENT CLARITY</div>
+                <div class="stat-value" id="stat-clarity">0%</div>
+                <div class="stat-sub">Across all active briefs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">OPEN CLARIFICATIONS</div>
+                <div class="stat-value" id="stat-gaps">0</div>
+                <div class="stat-sub">Unclear or missing items</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">LOCKED BASELINES</div>
+                <div class="stat-value" id="stat-locked">0</div>
+                <div class="stat-sub">Protected by Scope Monitor</div>
+            </div>
+        </section>
+
+        <!-- Search & Filters -->
+        <section class="toolbar">
+            <div class="toolbar-search">
+                <input type="search" id="project-search" class="form-control" placeholder="Search by project title, client, or request...">
+            </div>
+
+            <div class="filter-pills">
+                <button type="button" class="filter-pill active" data-filter="all">All Projects</button>
+                <button type="button" class="filter-pill" data-filter="clarifying">Needs Clarification</button>
+                <button type="button" class="filter-pill" data-filter="locked">Baseline Locked</button>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
+        <section id="projects-container" class="projects-grid">
+            <!-- Populated by dashboard.js -->
+        </section>
+
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

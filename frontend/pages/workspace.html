@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyzer Workspace | VOWTRAIL</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">VOW<span>TRAIL</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html#home">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="workspace.html" class="active">Analyzer Workspace</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button type="button" class="api-pill" data-open-api-modal>
+                <span class="api-dot" data-api-dot></span>
+                <span data-api-status-label>Demo Mode</span>
+            </button>
+            <a href="login.html" class="login-link" data-auth-link>Log in</a>
+            <a href="dashboard.html" class="start-button">All Projects</a>
+        </div>
+    </header>
+
+    <main class="app-main">
+
+        <!-- Workspace Header -->
+        <section class="workspace-topbar">
+            <div class="workspace-meta">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span class="card-label">VOWTRAIL WORKSPACE</span>
+                    <span id="ws-status-badge" class="badge badge-unclear">Clarifying</span>
+                </div>
+                <h1 id="ws-project-title">New Project Clarification</h1>
+                <p id="ws-project-client">Paste a client email, chat, or brief to begin Phrase-to-Proof analysis.</p>
+            </div>
+
+            <div class="clarity-meter-box">
+                <div class="progress-heading" style="margin-bottom:8px;">
+                    <span>Requirement Clarity</span>
+                    <strong id="ws-clarity-pct">0%</strong>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="ws-clarity-fill" style="width:0%;"></div>
+                </div>
+                <div style="font-size:11px;color:#64746c;margin-top:6px;" id="ws-clarity-note">
+                    Run analysis to calculate clarity
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow Step Tabs -->
+        <nav class="workspace-tabs" role="tablist">
+            <button type="button" class="ws-tab active" data-ws-tab="proof">
+                1. Request &amp; Phrase-to-Proof
+                <span class="ws-tab-count" id="tab-count-reqs">0</span>
+            </button>
+            <button type="button" class="ws-tab" data-ws-tab="ripples">
+                2. Ripples &amp; Scenarios
+                <span class="ws-tab-count" id="tab-count-ripples">0</span>
+            </button>
+            <button type="button" class="ws-tab" data-ws-tab="questions">
+                3. Client Questions
+                <span class="ws-tab-count" id="tab-count-questions">0</span>
+            </button>
+            <button type="button" class="ws-tab" data-ws-tab="brief">
+                4. Smart Brief
+                <span class="ws-tab-count" id="tab-count-brief">0</span>
+            </button>
+            <button type="button" class="ws-tab" data-ws-tab="scope">
+                5. Scope Monitor
+                <span class="ws-tab-count" id="tab-count-scope">0</span>
+            </button>
+        </nav>
+
+        <!-- TAB 1: INPUT + PHRASE-TO-PROOF + THREE-WAY CLASSIFICATION -->
+        <section id="panel-proof" class="ws-panel active">
+            <div class="split-grid">
+
+                <!-- Left: Client Request Input & Highlighted Proof -->
+                <div class="surface-card">
+                    <span class="card-label">STEP 1 · CLIENT REQUEST INPUT</span>
+                    <h2 style="font-size:20px;color:#12372a;margin:6px 0 14px;">Raw Email, Chat, or Brief</h2>
+
+                    <div class="sample-chips">
+                        <span style="font-size:12px;color:#64746c;align-self:center;">Try sample:</span>
+                        <button type="button" class="sample-chip" data-sample="website">"Build a modern website quickly."</button>
+                        <button type="button" class="sample-chip" data-sample="ecommerce">Boutique Storefront</button>
+                        <button type="button" class="sample-chip" data-sample="saas">Client Analytics Portal</button>
+                    </div>
+
+                    <form id="analyze-form">
+                        <div class="form-group">
+                            <label for="input-title">Project Title</label>
+                            <input id="input-title" type="text" class="form-control" placeholder="e.g. Website Development" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-client">Client Name</label>
+                            <input id="input-client" type="text" class="form-control" placeholder="e.g. Apex Studio" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-request">Client Request Text</label>
+                            <textarea id="input-request" class="form-control" rows="5" placeholder="Paste the client's vague message or email here..." required></textarea>
+                        </div>
+
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button type="submit" class="btn btn-primary" id="btn-run-analysis">
+                                Analyze Request →
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="proof-transcript-wrap" style="margin-top:22px;display:none;">
+                        <span class="card-label">PHRASE-TO-PROOF EVIDENCE HIGHLIGHTER</span>
+                        <p style="font-size:12px;color:#64746c;margin-top:4px;">
+                            Click any requirement on the right to highlight its exact supporting sentence below.
+                        </p>
+                        <div id="proof-transcript" class="proof-transcript"></div>
+                    </div>
+                </div>
+
+                <!-- Right: Three-Way Classification -->
+                <div class="surface-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+                        <div>
+                            <span class="card-label">STEP 2 &amp; 3 · THREE-WAY ANALYSIS</span>
+                            <h2 style="font-size:20px;color:#12372a;margin-top:4px;">Extracted Requirements</h2>
+                        </div>
+                        <button type="button" class="btn btn-soft btn-sm" id="btn-goto-ripples">
+                            Next: Ripples &amp; Scenarios →
+                        </button>
+                    </div>
+
+                    <div class="three-way-tabs">
+                        <button type="button" class="filter-pill active" data-req-filter="all">All (<span id="cnt-all">0</span>)</button>
+                        <button type="button" class="filter-pill" data-req-filter="confirmed">✓ Confirmed (<span id="cnt-confirmed">0</span>)</button>
+                        <button type="button" class="filter-pill" data-req-filter="unclear">! Unclear (<span id="cnt-unclear">0</span>)</button>
+                        <button type="button" class="filter-pill" data-req-filter="missing">✕ Missing (<span id="cnt-missing">0</span>)</button>
+                    </div>
+
+                    <div id="requirements-list" class="req-list">
+                        <div class="empty-state">
+                            <p>Submit a client request on the left to extract Confirmed, Unclear, and Missing requirements.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 2: DECISION-RIPPLE INTELLIGENCE & SIMPLE SCENARIO COMPARISON -->
+        <section id="panel-ripples" class="ws-panel">
+            <div class="ripple-layout">
+
+                <!-- Visual Ripple Map -->
+                <div class="surface-card">
+                    <span class="card-label">DECISION-RIPPLE INTELLIGENCE</span>
+                    <h2 style="font-size:20px;color:#12372a;margin:6px 0 8px;">How Missing Decisions Affect Your Project</h2>
+                    <p style="font-size:13px;color:#64746c;margin-bottom:18px;">
+                        Select any gap node on the left to compare 2–3 practical implementation scenarios below.
+                    </p>
+
+                    <div id="ripple-canvas" class="ripple-canvas">
+                        <div class="empty-state"><p>No decision gaps detected yet.</p></div>
+                    </div>
+                </div>
+
+                <!-- Selected Ripple Impact Summary -->
+                <div class="surface-card">
+                    <span class="card-label">IMPACT INSPECTOR</span>
+                    <h2 id="ripple-inspector-title" style="font-size:20px;color:#12372a;margin:6px 0 8px;">Select a Decision Gap</h2>
+                    <p id="ripple-inspector-desc" style="font-size:14px;color:#64746c;line-height:1.65;margin-bottom:16px;">
+                        Every unclear or missing decision ripples into pages, timeline, effort, and deliverables.
+                    </p>
+                    <div id="ripple-inspector-tags" class="ripple-targets" style="margin-bottom:18px;"></div>
+                    <div id="ripple-selected-summary" style="padding:14px;border-radius:10px;background:#f7faf8;border:1px solid #e1ebe4;font-size:13px;color:#18352a;">
+                        Pick a scenario option below to resolve this gap and update Requirement Clarity.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Simple Scenario Comparison -->
+            <div class="surface-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+                    <div>
+                        <span class="card-label">SIMPLE SCENARIO COMPARISON</span>
+                        <h3 id="scenario-heading" style="font-size:19px;color:#12372a;margin-top:4px;">Practical Alternatives</h3>
+                    </div>
+                    <button type="button" class="btn btn-soft btn-sm" id="btn-goto-questions">
+                        Next: Client Questions →
+                    </button>
+                </div>
+                <p style="font-size:13px;color:#64746c;">Compare features, deliverables, and implementation effort before locking your choice.</p>
+
+                <div id="scenarios-grid" class="scenarios-grid">
+                    <div class="empty-state" style="grid-column:1 / -1;"><p>Analyze a request to view scenario options.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: PRIORITISED CLIENT QUESTIONS -->
+        <section id="panel-questions" class="ws-panel">
+            <div class="surface-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;">
+                    <div>
+                        <span class="card-label">CLIENT CLARIFICATION</span>
+                        <h2 style="font-size:22px;color:#12372a;margin-top:4px;">Prioritised Client Questions</h2>
+                        <p style="font-size:13px;color:#64746c;margin-top:4px;">
+                            Send these to your client or record their answers here to boost Requirement Clarity toward 100%.
+                        </p>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-questions">Copy Questions</button>
+                        <button type="button" class="btn btn-soft btn-sm" id="btn-goto-brief">Next: Smart Brief →</button>
+                    </div>
+                </div>
+
+                <div id="questions-list">
+                    <div class="empty-state"><p>No clarification questions generated yet.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SMART BRIEF GENERATOR & BASELINE LOCK -->
+        <section id="panel-brief" class="ws-panel">
+
+            <div id="baseline-banner" class="baseline-banner">
+                <div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <strong id="baseline-title" style="font-size:16px;">Scope Baseline Ready for Review</strong>
+                        <span id="baseline-version-pill" class="badge badge-neutral">Draft</span>
+                    </div>
+                    <p id="baseline-sub" style="font-size:13px;margin-top:4px;">
+                        Finalize the brief and deliverables below, then approve &amp; lock the baseline to enable Scope Change Monitoring.
+                    </p>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-brief">Copy Markdown</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-print-brief">Print / PDF</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-approve-baseline">
+                        Approve &amp; Lock Baseline
+                    </button>
+                </div>
+            </div>
+
+            <div class="brief-grid">
+
+                <!-- Editable Brief Fields -->
+                <div class="surface-card">
+                    <span class="card-label">SMART BRIEF GENERATOR</span>
+                    <h2 style="font-size:20px;color:#12372a;margin:6px 0 16px;">Project Brief</h2>
+
+                    <div id="brief-lock-notice" class="brief-lock-notice" style="display:none;">
+                        Approved baseline fields are locked and protected against accidental edits. To modify scope, submit a client request in <strong>Scope Monitor</strong>.
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brief-summary">Executive Summary</label>
+                        <textarea id="brief-summary" class="form-control" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brief-deadline">Agreed Target Deadline</label>
+                        <input id="brief-deadline" type="text" class="form-control" placeholder="e.g. 2026-12-28 (2-week sprint)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brief-dod">Definition of Done (Acceptance Criteria)</label>
+                        <textarea id="brief-dod" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="btn-save-brief">Save Brief Changes</button>
+                </div>
+
+                <!-- Deliverables Checklist -->
+                <div class="surface-card">
+                    <span class="card-label">DELIVERABLES CHECKLIST</span>
+                    <h2 style="font-size:20px;color:#12372a;margin:6px 0 14px;">Actionable Scope Items</h2>
+
+                    <div id="add-deliverable-row" style="display:flex;gap:8px;margin-bottom:16px;">
+                        <input id="new-deliverable-input" type="text" class="form-control" placeholder="Add deliverable item...">
+                        <button type="button" class="btn btn-soft btn-sm" id="btn-add-deliverable">Add</button>
+                    </div>
+
+                    <div id="brief-checklist">
+                        <div class="empty-state"><p>Checklist items will appear after analysis.</p></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Immutable Baseline Version History -->
+            <div class="surface-card" style="margin-top:24px;">
+                <span class="card-label">BASELINE VERSIONING</span>
+                <h3 style="font-size:18px;color:#12372a;margin:6px 0 12px;">Approved Baseline Versions</h3>
+                <div id="baseline-versions-list">
+                    <div class="empty-state"><p>No baseline version locked yet.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: SCOPE CHANGE MONITOR -->
+        <section id="panel-scope" class="ws-panel">
+
+            <!-- Current Approved Baseline Reference -->
+            <div id="scope-baseline-card" class="surface-card" style="margin-bottom:24px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
+                    <div>
+                        <span class="card-label">ACTIVE APPROVED BASELINE</span>
+                        <h2 id="scope-baseline-heading" style="font-size:20px;color:#12372a;margin:6px 0 4px;">No Approved Baseline Yet</h2>
+                        <p id="scope-baseline-meta" style="font-size:13px;color:#64746c;">
+                            Approve and lock your brief in Tab 4 before comparing new client requests.
+                        </p>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <span id="scope-baseline-version-badge" class="badge badge-neutral">Not Locked</span>
+                        <button type="button" class="btn btn-soft btn-sm" id="btn-goto-brief-from-scope">Go to Smart Brief →</button>
+                    </div>
+                </div>
+                <div id="scope-baseline-details" style="margin-top:16px;"></div>
+            </div>
+
+            <div class="split-grid" style="margin-bottom:24px;">
+
+                <!-- Left: New Client Message Input -->
+                <div class="surface-card">
+                    <span class="card-label">SCOPE CHANGE MONITOR</span>
+                    <h2 style="font-size:20px;color:#12372a;margin:6px 0 8px;">Compare New Client Request</h2>
+                    <p style="font-size:13px;color:#64746c;line-height:1.6;margin-bottom:14px;">
+                        Paste any new chat, email, or feedback received after baseline approval. VOWTRAIL compares its meaning against your locked baseline and classifies <strong>Added</strong>, <strong>Modified</strong>, <strong>Removed</strong>, and <strong>Unchanged</strong> requirements.
+                    </p>
+
+                    <div class="sample-chips">
+                        <span style="font-size:12px;color:#64746c;align-self:center;">Try sample:</span>
+                        <button type="button" class="sample-chip" data-scope-sample="expansion">New Features Request</button>
+                        <button type="button" class="sample-chip" data-scope-sample="mixed">Modify + Remove + Add</button>
+                        <button type="button" class="sample-chip" data-scope-sample="nochange">Confirmation (No Change)</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scope-change-input">New Client Message</label>
+                        <textarea id="scope-change-input" class="form-control" rows="5" placeholder='e.g. "Can we also add Stripe subscriptions, switch the deadline to next Friday, and remove the blog section?"'></textarea>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="btn-check-scope">
+                        Compare Against Approved Baseline →
+                    </button>
+                </div>
+
+                <!-- Right: Active Comparison Results & Decisions -->
+                <div class="surface-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                        <div>
+                            <span class="card-label">INTELLIGENT COMPARISON &amp; IMPACT</span>
+                            <h2 style="font-size:20px;color:#12372a;margin-top:4px;">Scope Comparison Results</h2>
+                        </div>
+                        <span id="scope-latest-status" class="badge badge-neutral">Awaiting Request</span>
+                    </div>
+
+                    <div id="scope-latest-results">
+                        <div class="empty-state">
+                            <p>Submit a new client message on the left to inspect Added, Modified, Removed, and Unchanged requirements with full impact analysis.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Persistent SQLite Scope Change History -->
+            <div class="surface-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+                    <div>
+                        <span class="card-label">PERSISTENT AUDIT TRAIL (SQLITE)</span>
+                        <h2 style="font-size:20px;color:#12372a;margin-top:4px;">Scope Change History</h2>
+                    </div>
+                    <span id="scope-history-count" class="badge badge-neutral">0 checks</span>
+                </div>
+                <div id="scope-alerts-list">
+                    <div class="empty-state">
+                        <p>No post-baseline change requests recorded yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/analysis.js"></script>
+
+</body>
+</html>

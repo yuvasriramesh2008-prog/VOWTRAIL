@@ -1,0 +1,6 @@
+{
+  "name": "VOWTRAIL – Clarify Before You Create",
+  "description": "AI-powered requirement clarification, baseline versioning, and post-approval scope change monitoring workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
